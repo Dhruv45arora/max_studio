@@ -1,0 +1,115 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model SiteSettings {
+  id                         String   @id
+  phone                      String
+  whatsappNumber             String
+  email                      String
+  address                    String
+  instagramUrl               String
+  facebookUrl                String
+  twitterUrl                 String
+  whatsappPrefill            String
+  defaultShareImageUrl       String
+  defaultShareImageAlt       String
+  defaultShareImagePathname  String
+  studioIntro                String
+  heroHeadline               String
+  heroSubhead                String
+  updatedAt                  DateTime @default(now()) @onCreate(now())
+}
+
+model MediaAsset {
+  id         String   @id @onCreate(cuid(2))
+  slot       String   @unique
+  kind       String
+  url        String
+  pathname   String
+  alt        String
+  category   String
+  youtubeId  String
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now()) @onCreate(now())
+}
+
+model Service {
+  id               String       @id @onCreate(cuid(2))
+  slug             String       @unique
+  title            String
+  summary          String
+  description      String
+  processHtml      String
+  imageUrl         String
+  imagePathname    String
+  imageAlt         String
+  metaTitle        String
+  metaDescription  String
+  sortOrder        Int          @default(0)
+  faqs             ServiceFaq[]
+}
+
+model ServiceFaq {
+  id         String  @id @onCreate(cuid(2))
+  question   String
+  answer     String
+  sortOrder  Int     @default(0)
+  serviceId  String
+  service    Service @relation(fields: [serviceId], references: [id])
+}
+
+model Founder {
+  id             String @id @onCreate(cuid(2))
+  slug           String @unique
+  name           String
+  title          String
+  imageUrl       String
+  imagePathname  String
+  imageAlt       String
+  sortOrder      Int    @default(0)
+}
+
+model BlogPost {
+  id               String    @id @onCreate(cuid(2))
+  slug             String    @unique
+  title            String
+  excerpt          String
+  contentHtml      String
+  coverUrl         String
+  coverPathname    String
+  coverAlt         String
+  metaTitle        String
+  metaDescription  String
+  status           String
+  publishedAt      DateTime?
+  createdAt        DateTime  @default(now()) @onCreate(now())
+  updatedAt        DateTime  @default(now()) @onCreate(now())
+}
+
+model Enquiry {
+  id           String   @id @onCreate(cuid(2))
+  name         String
+  phone        String
+  email        String
+  projectType  String
+  message      String
+  handled      Boolean  @default(false)
+  createdAt    DateTime @default(now()) @onCreate(now())
+}
+
+model SlugRedirect {
+  id         String   @id @onCreate(cuid(2))
+  fromPath   String   @unique
+  toPath     String
+  createdAt  DateTime @default(now()) @onCreate(now())
+}
+
+model RateLimitHit {
+  id         String   @id @onCreate(cuid(2))
+  bucket     String
+  createdAt  DateTime @default(now()) @onCreate(now())
+}

@@ -60,7 +60,7 @@ If `BLOB_READ_WRITE_TOKEN` is empty, seed stores the attached photographs as loc
 | `ADMIN_EMAIL` | Admin login email |
 | `ADMIN_PASSWORD_HASH` | Output of `npm run hash-password -- "your-password"` |
 | `AUTH_SECRET` | Long random string |
-| `NEXT_PUBLIC_SITE_URL` | `https://your-domain.vercel.app` |
+| `NEXT_PUBLIC_SITE_URL` | `https://madoxstudioz.com` |
 
 6. Deploy.
 7. After the first successful deploy, run the schema and seed once against the production database from your machine, using the **direct** (non-pooled) connection string:
@@ -73,8 +73,27 @@ npx prisma db init
 npm run seed
 ```
 
-8. In Vercel, set `NEXT_PUBLIC_SITE_URL` to the live domain and redeploy if the first deploy used a placeholder.
-9. Open `/admin`, sign in, and add phone, WhatsApp, email, and social links. Empty social URLs hide those icons.
+8. In Vercel, set `NEXT_PUBLIC_SITE_URL` to `https://madoxstudioz.com` and add that domain in the Vercel project.
+9. Open `/admin`, sign in, and add Instagram, Facebook, and X links if you have them. Empty social URLs hide those icons.
+
+## If you do not have a database
+
+The public pages can still render fallback studio content, but the live site needs a hosted Postgres database. Without it, the contact form, admin login, blog publishing, and image records cannot be saved.
+
+1. Create a free hosted Postgres database:
+   - Prisma Postgres: [https://console.prisma.io](https://console.prisma.io), or
+   - Neon: [https://console.neon.tech](https://console.neon.tech)
+2. Copy the connection string into `DATABASE_URL`.
+3. Create the tables and load the studio content:
+
+```bash
+npx prisma db init
+npm run seed
+```
+
+4. Put the same `DATABASE_URL` in Vercel before you deploy.
+
+A local Postgres install is optional. Vercel cannot use a database that exists only on your computer.
 
 ## Images
 
@@ -84,8 +103,9 @@ Seed looks for these files in `seed-assets/`:
 - `gallery-music-01.jpg`, `gallery-music-02.jpg`
 - `gallery-wedding-01.jpg` … `gallery-wedding-07.jpg`
 - `service-short-films.jpg`, `service-documentaries.jpg`, `service-music-videos.jpg`, `service-wedding-cinematography.jpg`
+- `shivam.webp`, `utkarsh.jpg`
 
-Founder portraits (`shivam`, `utkarsh`) were not in the attached set. Those slots show a labelled neutral frame until photos are uploaded in admin. Alt text is required on every image save.
+Alt text is required on every image save.
 
 ## Admin
 

@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --pine: #12241f;
+  --mist: #e8edeb;
+  --amber: #f2a93b;
+  --tally: #c8362d;
+  --slate: #5b6b73;
+  --frame: rgba(18, 36, 31, 0.28);
+}
+
+@theme inline {
+  --color-pine: var(--pine);
+  --color-mist: var(--mist);
+  --color-amber: var(--amber);
+  --color-tally: var(--tally);
+  --color-slate: var(--slate);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--pine);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.display {
+  font-family: var(--font-display), Impact, sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.frame {
+  border: 1px solid var(--frame);
+  background: #d5ddda;
+}
+
+.measure {
+  max-width: 42rem;
+}
+
+.page-gutter {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .page-gutter {
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page-gutter {
+    padding-left: 6rem;
+    padding-right: 8rem;
+  }
+}
+
+.film-strip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  scroll-snap-type: x mandatory;
+}
+
+.film-strip > * {
+  scroll-snap-align: start;
+  flex: 0 0 min(78vw, 28rem);
+}
+
+.contact-sheet {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.letterbox {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+
+.letterbox-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.39 / 1;
+  transition: aspect-ratio 700ms ease;
+}
+
+.letterbox.is-open .letterbox-frame {
+  aspect-ratio: auto;
+  height: 100svh;
+  min-height: 100svh;
+}
+
+.letterbox-frame > .frame {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letterbox-frame {
+    transition: none;
+    aspect-ratio: auto;
+    height: 100svh;
+    min-height: 100svh;
+  }
+}
+
+.neutral-frame {
+  display: grid;
+  place-items: center;
+  min-height: 16rem;
+  background: #d5ddda;
+  color: var(--slate);
+  border: 1px solid var(--frame);
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.admin-shell input,
+.admin-shell textarea,
+.admin-shell select {
+  width: 100%;
+  border: 1px solid var(--frame);
+  background: #fff;
+  color: var(--pine);
+  padding: 0.65rem 0.75rem;
+}
+
+.prose-film p + p {
+  margin-top: 1rem;
+}
+
+.prose-film h2,
+.prose-film h3 {
+  font-family: var(--font-display), Impact, sans-serif;
+  text-transform: uppercase;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.prose-film ul,
+.prose-film ol {
+  padding-left: 1.2rem;
+}
+
+.prose-film a {
+  color: var(--tally);
+  text-decoration: underline;
+}
