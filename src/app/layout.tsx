@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Big_Shoulders, Instrument_Sans } from "next/font/google";
+import { Archivo_Black, Instrument_Sans } from "next/font/google";
+import { Motion } from "@/components/motion";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
@@ -9,9 +10,10 @@ import { localBusinessJsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
-const display = Big_Shoulders({
+const display = Archivo_Black({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-poster",
   display: "swap",
 });
 
@@ -42,10 +44,12 @@ export default async function RootLayout({
     <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
       <body className="min-h-full">
         <JsonLd data={localBusinessJsonLd(settings)} />
+        <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader settings={settings} />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <SiteFooter settings={settings} />
         <WhatsAppFloat settings={settings} />
+        <Motion />
       </body>
     </html>
   );

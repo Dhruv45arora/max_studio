@@ -16,7 +16,7 @@ function IconLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="inline-flex h-9 w-9 items-center justify-center border border-[var(--frame)] text-pine hover:border-amber"
+      className="disc"
     >
       {children}
     </a>

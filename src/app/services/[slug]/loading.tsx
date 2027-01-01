@@ -1,8 +1,11 @@
+import { Burst } from "@/components/marks";
+import styles from "./service.module.css";
+
 export default function ServiceLoading() {
   return (
-    <article className="page-gutter py-16">
-      <p className="text-sm uppercase tracking-[0.2em] text-slate">Services</p>
-      <h1 className="display mt-3 text-5xl md:text-8xl">Service</h1>
-    </article>
+    <div className={`wrap ${styles.page} ${styles.loading}`} role="status">
+      <p className={`eyebrow ${styles.meta}`}>Loading service…</p>
+      <p className={`headline ${styles.title}`}>Services<Burst className={styles.burst} /></p>
+    </div>
   );
 }

@@ -1,0 +1,248 @@
+.credits {
+  padding-block: clamp(3.5rem, 6.5vw, 9rem) clamp(4.5rem, 9vw, 12rem);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mast,
+.track,
+.ticks,
+.explore {
+  display: flex;
+  align-items: center;
+}
+
+.mast {
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: clamp(2rem, 5vw, 7rem);
+}
+
+.mast .title {
+  font-size: 12.6vw;
+  line-height: .9;
+  letter-spacing: -.075em;
+  font-weight: 700;
+  margin-left: -.045em;
+}
+
+.track {
+  gap: 1rem;
+  margin-bottom: .7vw;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticks {
+  width: 14vw;
+  height: 1.5rem;
+  gap: 4px;
+}
+
+.ticks span {
+  flex: 1;
+  height: 2px;
+  background: #6a6965;
+  transition: background .3s, transform .5s var(--ease);
+}
+
+.ticks [data-active="true"] {
+  background: var(--accent);
+  transform: scaleY(3);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 6vw;
+}
+
+.tab {
+  width: 100%;
+  min-height: 3rem;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr .7em;
+  align-items: center;
+  text-align: left;
+  column-gap: 1vw;
+  padding-block: .34em .4em;
+  border-top: 1px solid #ffffff38;
+  color: #9f9d95;
+  font-size: 4.45vw;
+  cursor: pointer;
+  transition: color .35s;
+}
+
+.tab:last-child {
+  border-bottom: 1px solid #ffffff38;
+}
+
+.name {
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -.066em;
+  overflow-wrap: anywhere;
+  transition: transform .55s var(--ease);
+}
+
+.burst {
+  width: 100%;
+  height: auto;
+  color: var(--accent);
+  transform: rotate(-75deg) scale(.25);
+  opacity: 0;
+  transition: transform .65s var(--ease), opacity .25s;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--paper);
+}
+
+.tab[aria-selected="true"] > :first-child {
+  color: var(--accent);
+}
+
+.tab[aria-selected="true"] .name {
+  transform: translateX(.12em);
+}
+
+.tab[aria-selected="true"] .burst {
+  transform: none;
+  opacity: 1;
+}
+
+.screen {
+  display: grid;
+  isolation: isolate;
+}
+
+/* The panels share one grid cell so changing the synopsis never shifts the page. */
+.panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+.panel:not([inert]) {
+  z-index: 1;
+}
+
+.still {
+  aspect-ratio: 1.68;
+  background: #262622;
+}
+
+.panel[inert] .still {
+  opacity: 0;
+  transition: opacity .15s .55s;
+}
+
+.panel[inert] .caption {
+  visibility: hidden;
+}
+
+.caption p {
+  max-width: 43ch;
+  margin-block: clamp(1rem, 1.6vw, 2rem) 1rem;
+  color: #d0cec6;
+  font-size: clamp(1rem, 1.33vw, 1.6rem);
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
+
+.explore {
+  width: fit-content;
+  gap: .9em;
+  min-height: 44px;
+  font-size: clamp(1rem, 1.2vw, 1.4rem);
+  font-weight: 600;
+  border-bottom: 1px solid;
+}
+
+.explore::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.arrow {
+  color: var(--accent);
+  width: 1em;
+  transition: transform .4s var(--ease);
+}
+
+.explore:is(:hover, :focus-visible) .arrow {
+  transform: translate(15%, -15%);
+}
+
+.tab:focus-visible,
+.explore:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 899px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .mast .title {
+    font-size: 16vw;
+  }
+
+  .track {
+    gap: .6rem;
+  }
+
+  .tab {
+    font-size: min(8.9vw, 4rem);
+    column-gap: 2vw;
+  }
+
+  .caption p {
+    max-width: 50ch;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel:not([inert]) .still {
+    animation: cut .65s var(--ease);
+  }
+
+  .panel:not([inert]) .still img {
+    animation: settle .9s var(--ease);
+  }
+
+  .panel:not([inert]) .caption {
+    animation: caption .45s var(--ease);
+  }
+}
+
+@keyframes cut {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes settle {
+  from { transform: scale(1.1); }
+  to { transform: none; }
+}
+
+@keyframes caption {
+  from { opacity: 0; transform: translateY(.65rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credits * {
+    transition: none !important;
+  }
+
+  .tab[aria-selected="true"] .name,
+  .explore:is(:hover, :focus-visible) .arrow {
+    transform: none;
+  }
+}

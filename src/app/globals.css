@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 :root {
+  --paper: #f8f7f2;
+  --ink: #141412;
+  --accent: #ff4928;
+  --gutter: clamp(20px, 4vw, 110px);
+  --ease: cubic-bezier(.2,.75,.2,1);
   --pine: #12241f;
   --mist: #e8edeb;
   --amber: #f2a93b;
@@ -15,7 +20,7 @@
   --color-amber: var(--amber);
   --color-tally: var(--tally);
   --color-slate: var(--slate);
-  --font-display: var(--font-display);
+  --font-display: var(--font-poster);
   --font-sans: var(--font-body);
 }
 
@@ -25,41 +30,83 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
+html:has(dialog[open]) { overflow: hidden; }
 
 body {
   margin: 0;
-  background: var(--mist);
-  color: var(--pine);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body), "Segoe UI", sans-serif;
-  line-height: 1.6;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: inherit;
-}
+::selection { color: var(--ink); background: #ff987e; }
+button, summary { cursor: pointer; }
+button:disabled { cursor: wait; }
+button, a { touch-action: manipulation; }
 
 :focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 3px solid #4784ff;
   outline-offset: 3px;
 }
 
-.display {
-  font-family: var(--font-display), Impact, sans-serif;
-  letter-spacing: 0.02em;
-  line-height: 0.92;
+.skip-link { position: fixed; top: -6rem; z-index: 100; padding: 1rem; background: var(--paper); }
+.skip-link:focus { top: 1rem; left: 1rem; }
+.wrap { padding-inline: var(--gutter); }
+.eyebrow {
+  font: 500 clamp(11px,.79vw,16px)/1.35 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: .09em;
   text-transform: uppercase;
+}
+.headline { font-size: clamp(3.2rem,8vw,12rem); font-weight: 700; letter-spacing: -.075em; line-height: .98; }
+.serif { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; letter-spacing: -.065em; }
+.pill, .disc, .wa-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100vw;
+  transition: background .35s, color .35s, border-color .35s, translate .35s var(--ease), scale .3s var(--ease);
+}
+.pill {
+  background: var(--ink);
+  color: var(--paper);
+  gap: 1.15em;
+  padding: .82em 1.4em;
+  min-height: 44px;
+  letter-spacing: -.028em;
+  font-weight: 550;
+  font-size: clamp(15px,1.1vw,22px);
+}
+.pill svg { width: 1.15em; height: auto; transition: transform .4s var(--ease); }
+.pill:hover svg { transform: rotate(45deg); }
+.disc { width: clamp(44px,3.7vw,72px); aspect-ratio: 1; border: 1px solid color-mix(in srgb,currentColor 55%,transparent); }
+.disc:hover, .pill:hover, .wa-link:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.disc:active, .pill:active { scale: .94; }
+.wa-link {
+  position: fixed;
+  z-index: 10;
+  bottom: 18px;
+  right: 18px;
+  width: 50px;
+  height: 50px;
+  background: var(--ink);
+  border: 1px solid #ffffff50;
+  color: var(--paper);
+}
+body:has(.admin-shell) .wa-link, body:has([data-cover]:not([data-past])) .wa-link { display: none; }
+
+.display {
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1;
 }
 
 .frame {
-  border: 1px solid var(--frame);
-  background: #d5ddda;
+  background: #dbd9d0;
 }
 
 .measure {
@@ -82,57 +129,6 @@ a {
   .page-gutter {
     padding-left: 6rem;
     padding-right: 8rem;
-  }
-}
-
-.film-strip {
-  display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-  padding-bottom: 0.75rem;
-  scroll-snap-type: x mandatory;
-}
-
-.film-strip > * {
-  scroll-snap-align: start;
-  flex: 0 0 min(78vw, 28rem);
-}
-
-.contact-sheet {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.letterbox {
-  position: relative;
-  background: #000;
-  overflow: hidden;
-}
-
-.letterbox-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 2.39 / 1;
-  transition: aspect-ratio 700ms ease;
-}
-
-.letterbox.is-open .letterbox-frame {
-  aspect-ratio: auto;
-  height: 100svh;
-  min-height: 100svh;
-}
-
-.letterbox-frame > .frame {
-  position: absolute;
-  inset: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .letterbox-frame {
-    transition: none;
-    aspect-ratio: auto;
-    height: 100svh;
-    min-height: 100svh;
   }
 }
 
@@ -163,17 +159,27 @@ a {
 
 .prose-film h2,
 .prose-film h3 {
-  font-family: var(--font-display), Impact, sans-serif;
-  text-transform: uppercase;
+  font-size: 1.5em;
+  font-weight: 650;
+  letter-spacing: -.04em;
   margin: 1.5rem 0 0.75rem;
 }
 
 .prose-film ul,
 .prose-film ol {
   padding-left: 1.2rem;
+  list-style: revert;
 }
 
 .prose-film a {
   color: var(--tally);
   text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

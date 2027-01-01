@@ -1,8 +1,11 @@
+import { Burst } from "@/components/marks";
+import styles from "../journal.module.css";
+
 export default function BlogPostLoading() {
   return (
-    <article className="page-gutter py-16">
-      <p className="text-sm uppercase tracking-[0.2em] text-slate">Blog</p>
-      <h1 className="display mt-3 text-5xl md:text-7xl">Journal</h1>
-    </article>
+    <div className={`wrap ${styles.post} ${styles.loading}`} role="status">
+      <p className={`eyebrow ${styles.meta}`}>Loading article…</p>
+      <p className={`headline ${styles.title}`}>Journal<Burst className={styles.burst} /></p>
+    </div>
   );
 }

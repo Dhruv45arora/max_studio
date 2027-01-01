@@ -1,0 +1,122 @@
+.cover { padding-top: clamp(18px, 2.2vw, 64px); }
+.title {
+  display: grid;
+  grid-template-columns: 390fr 90fr 490fr;
+  align-items: center;
+  gap: 1.2%;
+  color: var(--ink);
+}
+.title svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: title-in .85s var(--ease) backwards;
+}
+.title svg:last-child { animation-delay: .12s; }
+.title text { font: 400 118px var(--font-poster), sans-serif; letter-spacing: -8px; fill: currentColor; }
+.title svg:nth-child(2) { color: var(--accent); animation: shutter 1.2s var(--ease) backwards, spin 36s linear 1.2s infinite; }
+.custom { font: 400 clamp(52px,9vw,200px)/.94 var(--font-poster),sans-serif; text-transform: uppercase; letter-spacing: -.075em; overflow-wrap: anywhere; }
+.subline, .subline p, .subline a, .controls, .controls span, .play, .caption p {
+  display: flex;
+  align-items: center;
+}
+.subline {
+  justify-content: space-between;
+  font-weight: 500;
+  font-size: clamp(15px,1.32vw,26px);
+  letter-spacing: -.035em;
+  padding-block: clamp(17px,1.55vw,48px) clamp(24px,2.1vw,65px);
+  animation: title-in .85s .22s var(--ease) backwards;
+}
+.subline p, .subline a { gap: .65em; }
+.subline p span { width: .6em; aspect-ratio: 1; background: var(--accent); border-radius: 50%; }
+.subline a { font-size: .88em; }
+.subline a svg { transform: rotate(135deg); width: 1.2em; transition: translate .35s var(--ease); }
+.subline a:hover svg { translate: 0 4px; }
+.aperture { padding-inline: var(--gutter); animation: aperture .95s var(--ease); }
+.stage {
+  --inset: clamp(24px, 3.1vw, 88px);
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(16px,1.6vw,36px);
+  background: #140404;
+  color: white;
+  aspect-ratio: 2.39;
+  min-height: 355px;
+  touch-action: pan-y pinch-zoom;
+}
+.slide, .stage::after { position: absolute; inset: 0; z-index: -1; }
+.slide { background: #100203; transition: opacity .7s var(--ease), clip-path .85s var(--ease); clip-path: inset(0); }
+.slide[aria-hidden="true"] { opacity: 0; clip-path: inset(0 0 0 100%); transition: opacity .9s .16s; }
+.slide img { object-fit: cover; transition: scale 1.55s var(--ease); scale: 1.08; }
+.slide[aria-hidden="true"] img { scale: 1.19; }
+.slide[data-slot="gallery-wedding-06"] img { object-position: center 47%; width: 83% !important; left: auto !important; mask-image: linear-gradient(to right,transparent,black 22%); }
+.stage::after {
+  content: "";
+  background: linear-gradient(90deg, #08050485, transparent 55%),linear-gradient(0deg,#0b040683,transparent 40%);
+  pointer-events: none;
+}
+.play, .caption, .controls { position: absolute; }
+.play {
+  top: var(--inset);
+  left: var(--inset);
+  font-size: clamp(16px,1.23vw,24px);
+  font-weight: 550;
+  gap: 1em;
+  letter-spacing: -.02em;
+  transition: translate .3s var(--ease);
+}
+.play span {
+  width: clamp(50px,4.8vw,86px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #ffffff10;
+  border: 1px solid #fffc;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  transition: transform .4s var(--ease),background .4s,border-color .4s;
+}
+.play:hover span { transform: scale(1.12); background: var(--accent); border-color: transparent; }
+.caption { left: var(--inset); bottom: var(--inset); max-width: 65%; }
+.caption p { gap: 1em; animation: title-in .65s var(--ease); }
+.caption p::before { content:""; width: 2.8em; height: 1px; background: currentColor; }
+.caption h2 { font-weight: 500; line-height: 1; font-size: clamp(48px,6.6vw,160px); letter-spacing: -.075em; margin-top: .17em; animation: title-in .76s .05s var(--ease) backwards; }
+.controls { bottom: var(--inset); right: var(--inset); gap: 10px; }
+.controls span { gap: 12px; margin-right: 1vw; font-size: clamp(12px,1vw,20px); }
+.controls i { width: 4vw; height: 1px; background: #ffffffa6; }
+.controls button:hover { color: var(--ink); border-color: white; background: white; }
+@keyframes title-in { from { opacity: 0; transform: translateY(32px); clip-path: inset(-10% -10% 100%); } to { clip-path: inset(-10%); } }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes shutter { from { transform: scale(.1) rotate(-150deg); opacity: 0; } }
+@keyframes aperture { from { clip-path: inset(0 5% 60% round 26px); } to { clip-path: inset(0 round 0px); } }
+@media (min-width: 780px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .stage {
+      animation: expand linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 38vh;
+    }
+    .slide { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0px 90vh; }
+  }
+}
+@keyframes expand { to { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; } }
+@keyframes drift { from { translate: 0 -2%; } to { translate: 0 3%; } }
+@media (max-width: 680px) {
+  .cover { padding-top: 22px; }
+  .title { grid-template-columns: 79fr 18fr; gap: 2vw 3%; }
+  .title svg:nth-child(3) { grid-column: 1/-1; }
+  .subline { padding-block: 20px 26px; font-size: clamp(14px,3.8vw,18px); }
+  .subline a { font-size: 0; }
+  .subline a svg { width: 20px; }
+  .stage { aspect-ratio: auto; height: clamp(425px,60svh,670px); --inset: 22px; }
+  .slide[data-slot="gallery-wedding-06"] img { width: 100% !important; mask-image: none; object-position: 58% 50%; }
+  .slide[data-slot="hero"] img { object-position: 40% center; }
+  .stage::after { background: linear-gradient(0deg,#060202cc,transparent 65%); }
+  .caption { bottom: 95px; max-width: 90%; }
+  .caption h2 { font-size: clamp(40px,11vw,65px); }
+  .controls { left: var(--inset); }
+  .controls span { margin-right: auto; }
+  .controls i { width: 12vw; }
+}

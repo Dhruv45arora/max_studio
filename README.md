@@ -41,7 +41,7 @@ npm run dev
 
 Admin: [http://localhost:3000/admin](http://localhost:3000/admin)
 
-If `BLOB_READ_WRITE_TOKEN` is empty, seed stores the attached photographs as local `/seed-assets/...` URLs so the site can be previewed. Production should set the Blob token so seed uploads those files to Vercel Blob.
+If `BLOB_READ_WRITE_TOKEN` is empty, seed stores the attached photographs as local `/seed-assets/...` URLs. Admin uploads are saved on the server in the `uploads/` folder and served from `/uploads/...`.
 
 ## Deploy on Vercel
 
@@ -110,11 +110,11 @@ Alt text is required on every image save.
 ## Admin
 
 - `/admin` is noindex and blocked in `robots.ts`.
-- Every Server Action and the Blob upload route checks the signed session cookie.
+- Every Server Action and the local upload route checks the signed session cookie.
 - Saving content calls on-demand cache updates so public pages refresh after an admin save.
 
 ## Notes
 
 - Do not commit `.env`.
-- Runtime code never writes image files to the local filesystem.
+- Admin uploads are written to the server `uploads/` folder. Back that folder up with the database.
 - Contact form includes a honeypot and rate limit.

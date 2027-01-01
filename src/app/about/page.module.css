@@ -1,0 +1,282 @@
+.spread,
+.vision,
+.philosophy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(76px, 9vw, 180px);
+}
+
+.spread {
+  padding-top: clamp(42px, 5vw, 100px);
+  row-gap: clamp(52px, 5vw, 100px);
+}
+
+.title {
+  font-size: 14.8vw;
+  line-height: 0.82;
+  letter-spacing: -0.075em;
+}
+
+.about,
+.studio {
+  display: block;
+}
+
+.title .about {
+  margin: 0 0 0.23em 0.04em;
+  font-size: 0.52em;
+  letter-spacing: -0.065em;
+}
+
+.studio {
+  margin-left: -0.045em;
+}
+
+.subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  max-width: 16em;
+  margin-top: 3vw;
+  font-size: clamp(19px, 2.05vw, 44px);
+  font-weight: 550;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.pointer {
+  flex: none;
+  width: 2.3em;
+  height: 2.3em;
+  rotate: 90deg;
+}
+
+.portrait {
+  position: relative;
+}
+
+.portrait:nth-of-type(even) {
+  width: 73%;
+  margin-left: 8%;
+}
+
+.portrait:nth-of-type(2) {
+  margin-top: -6vw;
+}
+
+.photo {
+  aspect-ratio: 9 / 10;
+}
+
+.portrait:nth-of-type(even) .photo {
+  aspect-ratio: 4 / 5;
+}
+
+.stamp {
+  position: absolute;
+  top: 3%;
+  left: -14%;
+  display: grid;
+  place-items: center;
+  width: 29%;
+  aspect-ratio: 1;
+  rotate: -13deg;
+  color: var(--ink);
+}
+
+.stamp span {
+  position: relative;
+  padding: 0.35em 0.6em;
+  background: var(--accent);
+  font-size: clamp(10px, 0.96vw, 22px);
+  font-weight: 700;
+}
+
+.burst,
+.sun {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+}
+
+.credit {
+  display: flex;
+  gap: clamp(16px, 2.5vw, 54px);
+  margin-top: 18px;
+  font-size: clamp(14px, 1.1vw, 22px);
+  line-height: 1.25;
+}
+
+.credit > span {
+  flex: none;
+  padding-top: 0.45em;
+}
+
+.name {
+  margin-bottom: 0.18em;
+  font-size: clamp(26px, 2.55vw, 58px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.copy {
+  max-width: 44ch;
+  font-size: clamp(18px, 1.55vw, 32px);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.copy p + p {
+  margin-top: 1.1em;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+}
+
+.label::before {
+  content: "";
+  width: 0.82em;
+  height: 0.82em;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.bio {
+  align-self: center;
+}
+
+.vision {
+  background: var(--ink);
+  color: var(--paper);
+  align-items: center;
+}
+
+.heading {
+  font-size: 9vw;
+  line-height: 0.96;
+  letter-spacing: -0.075em;
+}
+
+.window {
+  position: relative;
+  margin: 3.8vw 17% 0 0;
+}
+
+.landscape {
+  aspect-ratio: 2 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.sun {
+  width: 24%;
+  height: auto;
+  right: 0;
+  top: -5%;
+}
+
+.philosophy {
+  row-gap: clamp(48px, 6vw, 120px);
+}
+
+.philosophy .label {
+  border-top: 1px solid;
+  padding-top: 1rem;
+  width: 82%;
+}
+
+.quote {
+  grid-column: 1 / -1;
+  font-size: 8.3vw;
+  line-height: 0.97;
+  letter-spacing: -0.075em;
+  text-wrap: balance;
+}
+
+.quote span {
+  display: block;
+}
+
+.quote span + span {
+  margin-top: 0.15em;
+  text-align: right;
+  font-size: 0.95em;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait img,
+  .burst {
+    transition: scale 800ms var(--ease), rotate 800ms var(--ease);
+  }
+
+  .portrait:hover img {
+    scale: 1.045;
+  }
+
+  .portrait:hover .burst {
+    rotate: 35deg;
+  }
+}
+
+@media (max-width: 760px) {
+  .spread,
+  .vision,
+  .philosophy {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+
+  .title {
+    font-size: 26vw;
+  }
+
+  .subtitle {
+    margin-top: 7vw;
+  }
+
+  .portrait {
+    width: 88%;
+    justify-self: end;
+  }
+
+  .portrait:nth-of-type(even) {
+    justify-self: start;
+    margin: 0;
+    width: 81%;
+  }
+
+  .stamp {
+    width: max(34%, 106px);
+  }
+
+  .copy {
+    max-width: 50ch;
+  }
+
+  .bio {
+    margin-top: 16px;
+  }
+
+  .heading {
+    font-size: 18vw;
+  }
+
+  .window {
+    margin: 9vw 3vw 0 0;
+  }
+
+  .philosophy .label {
+    width: 100%;
+  }
+
+  .quote {
+    font-size: 11.8vw;
+  }
+}

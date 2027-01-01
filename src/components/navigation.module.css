@@ -1,0 +1,104 @@
+.bar, .actions, .sections, .top, .invite, .colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bar { min-height: clamp(80px, 7.4vw, 124px); position: relative; }
+.logo { transition: transform .4s var(--ease); }
+.logo:hover { transform: skew(-9deg) scale(1.06); }
+.sections {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  gap: clamp(24px, 3vw, 65px);
+  font-size: clamp(15px, 1.13vw, 22px);
+  font-weight: 550;
+  letter-spacing: -.03em;
+}
+.sections a { position: relative; padding-block: 12px; }
+.sections a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 7px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform .35s var(--ease);
+}
+.sections a:is(:hover, [aria-current])::after { transform: scaleX(1); }
+.actions { gap: clamp(16px, 1.8vw, 36px); }
+.toggle { display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -5px; }
+.toggle span { width: 32px; height: 2px; background: currentColor; transition: transform .4s var(--ease); }
+.toggle:hover span:first-child { transform: translateX(4px); }
+.toggle:hover span:last-child { transform: translateX(-4px); }
+.menu {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 var(--gutter) 5vh;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+}
+.menu[open] {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  animation: unfold .5s var(--ease);
+}
+.top { grid-column: 1/-1; height: max(80px, 12svh); }
+.menu nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 2vw;
+  font-weight: 600;
+  font-size: clamp(40px, min(8vw, 11.5svh), 170px);
+  line-height: 1.04;
+  letter-spacing: -.075em;
+  transition: color .3s;
+  animation: link-in .6s var(--ease) backwards;
+}
+.menu nav a span { color: #bbb; letter-spacing: .02em; }
+.menu nav a svg { width: .52em; height: .52em; opacity: 0; transform: translate(-.15em,.15em); transition: .4s var(--ease); }
+.menu nav a:is(:hover,:focus-visible,[aria-current]) { color: var(--accent); }
+.menu nav a:is(:hover,:focus-visible) svg { opacity: 1; transform: none; }
+.aside { display: grid; gap: 2rem; justify-items: start; font-size: clamp(16px,1.5vw,32px); letter-spacing: -.04em; }
+.aside > svg { width: 19vw; height: auto; color: var(--accent); animation: spin 32s linear infinite; }
+.footer { background: var(--ink); color: var(--paper); }
+.invite {
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 18vw;
+  font-weight: 650;
+  letter-spacing: -.09em;
+  line-height: 1;
+  padding-block: .21em .3em;
+}
+.invite svg { width: .9em; height: auto; transition: transform .6s var(--ease); }
+.invite:hover svg { transform: rotate(45deg); }
+:global(body:has(.admin-shell)) .invite, :global(body:has(form[data-enquiry])) .invite { display: none; }
+.directory { display: grid; grid-template-columns: 1fr 1fr 1.4fr auto; padding-block: clamp(54px,6vw,140px); gap: 32px; align-items: start; }
+.directory nav, .directory address { display: grid; gap: .45em; font-style: normal; }
+.directory a { justify-self: start; transition: color .25s; }
+.directory a:hover { color: var(--accent); }
+.directory address p { color: #b9b9b4; max-width: 26ch; margin-top: 1em; }
+.colophon { border-top: 1px solid #fff3; padding-block: 26px; padding-right: max(88px,var(--gutter)); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes unfold { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes link-in { from { opacity: 0; transform: translateY(35%); } }
+@media (max-width: 780px) {
+  .sections { display: none; }
+  .menu[open] { grid-template-columns: 1fr; }
+  .aside { gap: 16px; }
+  .aside > svg { display: none; }
+  .menu nav { padding-block: 20px; }
+  .menu nav a { font-size: min(14vw,9svh); gap: 5vw; line-height: 1.15; }
+  .logo svg { width: 54px; }
+  .directory { grid-template-columns: 1fr 1fr; }
+  .directory nav { grid-row: 2; }
+  .directory address { grid-column: 1/-1; grid-row: 3; }
+  .directory > div { justify-self: end; }
+  .invite { padding-block: .5em .65em; }
+}

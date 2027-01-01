@@ -38,6 +38,9 @@ yarn-error.log*
 # extracted working files
 /_extracted
 
+# admin image uploads on this server
+/uploads
+
 # vercel
 .vercel
 

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import { FramedImage } from "@/components/framed-image";
 import { JsonLd } from "@/components/json-ld";
+import { Arrow, Burst } from "@/components/marks";
 import {
   getPublishedPost,
   getPublishedPosts,
@@ -11,6 +13,8 @@ import {
 } from "@/lib/queries";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import styles from "../journal.module.css";
+import BlogPostLoading from "./loading";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -43,18 +47,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function BlogPostPage({ params }: Props) {
   return (
-    <Suspense fallback={<PostFallback />}>
+    <Suspense fallback={<BlogPostLoading />}>
       <BlogPost params={params} />
     </Suspense>
-  );
-}
-
-function PostFallback() {
-  return (
-    <article className="page-gutter py-16">
-      <p className="text-sm uppercase tracking-[0.2em] text-slate">Blog</p>
-      <h1 className="display mt-3 text-5xl md:text-7xl">Journal</h1>
-    </article>
   );
 }
 
@@ -67,8 +62,9 @@ async function BlogPost({ params }: Props) {
     notFound();
   }
 
+  const date = post.publishedAt && new Date(post.publishedAt);
   return (
-    <article className="page-gutter py-16">
+    <article className={`wrap ${styles.post}`}>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -88,19 +84,38 @@ async function BlogPost({ params }: Props) {
           author: { "@type": "Organization", name: SITE_NAME },
         }}
       />
-      <h1 className="display text-5xl md:text-7xl">{post.title}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-slate">{post.excerpt}</p>
-      <FramedImage
-        src={post.coverUrl}
-        alt={post.coverAlt}
-        slot={`blog-${post.slug}`}
-        sizes="100vw"
-        className="mt-8 aspect-[16/9]"
-      />
-      <div
-        className="prose-film measure mt-10 text-lg"
-        dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-      />
+      <header>
+        <div className={`eyebrow ${styles.meta}`}>
+          <Link href="/blog"><Arrow /> Journal</Link>
+          {date && (
+            <time dateTime={date.toISOString()}>
+              {date.toLocaleDateString("en-GB", { dateStyle: "medium", timeZone: "Asia/Kolkata" })}
+            </time>
+          )}
+        </div>
+        <h1 className={`headline ${styles.title}`} data-reveal>{post.title}</h1>
+        {post.excerpt && <p className={`serif ${styles.deck}`} data-reveal>{post.excerpt}</p>}
+      </header>
+      <div data-reveal="mask">
+        <FramedImage
+          src={post.coverUrl}
+          alt={post.coverAlt}
+          slot={`blog-${post.slug}`}
+          sizes="92vw"
+          className={styles.cover}
+          priority
+        />
+      </div>
+      <div className={styles.story}>
+        <p className={`eyebrow ${styles.byline}`}><Burst /> By {SITE_NAME}</p>
+        <div>
+          <div
+            className={styles.prose}
+            dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+          />
+          <Link className="pill" href="/blog" data-magnetic>Back to journal <Arrow /></Link>
+        </div>
+      </div>
     </article>
   );
 }

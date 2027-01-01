@@ -1,179 +1,74 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { FramedImage } from "@/components/framed-image";
-import { GALLERY_CATEGORIES } from "@/lib/site";
+import Image from "next/image";
+import Link from "next/link";
+import { useState, type PointerEvent } from "react";
+import { caption, number } from "@/lib/frames";
 import type { GalleryItem } from "@/lib/types";
+import { Arrow } from "./marks";
+import { Screening } from "./screening";
+import styles from "./gallery.module.css";
 
-export function GalleryBoard({ items }: { items: GalleryItem[] }) {
-  const [category, setCategory] = useState<(typeof GALLERY_CATEGORIES)[number]>("All");
-  const [active, setActive] = useState<number | null>(null);
-  const [playing, setPlaying] = useState<string | null>(null);
-
-  const filtered = useMemo(
-    () =>
-      category === "All"
-        ? items
-        : items.filter((item) => item.category === category),
-    [category, items],
-  );
-
-  useEffect(() => {
-    if (active === null) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActive(null);
-      if (event.key === "ArrowRight") {
-        setActive((value) =>
-          value === null ? 0 : (value + 1) % filtered.length,
-        );
-      }
-      if (event.key === "ArrowLeft") {
-        setActive((value) =>
-          value === null
-            ? 0
-            : (value - 1 + filtered.length) % filtered.length,
-        );
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [active, filtered.length]);
-
-  const current = active !== null ? filtered[active] : null;
-
-  return (
-    <div>
-      <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Gallery categories">
-        {GALLERY_CATEGORIES.map((item) => (
-          <button
-            key={item}
-            type="button"
-            role="tab"
-            aria-selected={category === item}
-            className={`border px-3 py-1 text-sm uppercase tracking-[0.14em] ${
-              category === item
-                ? "border-pine bg-pine text-mist"
-                : "border-[var(--frame)] text-slate"
-            }`}
-            onClick={() => {
-              setCategory(item);
-              setActive(null);
-            }}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-
-      <div className="contact-sheet md:hidden">
-        {filtered.map((item, index) => (
-          <GalleryCard
-            key={item.id}
-            item={item}
-            playing={playing}
-            onPlay={setPlaying}
-            onOpen={() => setActive(index)}
-          />
-        ))}
-      </div>
-
-      <div className="film-strip hidden md:flex">
-        {filtered.map((item, index) => (
-          <GalleryCard
-            key={item.id}
-            item={item}
-            playing={playing}
-            onPlay={setPlaying}
-            onOpen={() => setActive(index)}
-          />
-        ))}
-      </div>
-
-      {current ? (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/90 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={current.alt}
-        >
-          <button
-            type="button"
-            className="absolute right-4 top-4 border border-mist px-3 py-1 text-mist"
-            onClick={() => setActive(null)}
-          >
-            Close
-          </button>
-          <div className="relative h-[80vh] w-full max-w-6xl">
-            {current.youtubeId && playing === current.id ? (
-              <iframe
-                title={current.alt}
-                src={`https://www.youtube.com/embed/${current.youtubeId}?autoplay=1`}
-                className="h-full w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            ) : (
-              <FramedImage
-                src={current.url}
-                alt={current.alt}
-                slot={current.slot}
-                sizes="100vw"
-                className="h-full w-full"
-              />
-            )}
-          </div>
-        </div>
-      ) : null}
-    </div>
-  );
+function follow(event: PointerEvent<HTMLButtonElement>) {
+  if (event.pointerType !== "mouse") return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--x", `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty("--y", `${event.clientY - rect.top}px`);
 }
 
-function GalleryCard({
-  item,
-  playing,
-  onPlay,
-  onOpen,
-}: {
-  item: GalleryItem;
-  playing: string | null;
-  onPlay: (id: string | null) => void;
-  onOpen: () => void;
-}) {
+export function GalleryBoard({ items, featured = false }: { items: GalleryItem[]; featured?: boolean }) {
+  const [category, setCategory] = useState("All");
+  const [active, setActive] = useState<number | null>(null);
+  const [indexView, setIndexView] = useState(false);
+  const categories = ["All", ...new Set(items.map((frame) => frame.category).filter(Boolean))];
+  const filtered = items.filter((item) => category === "All" || item.category === category);
+  const Heading = featured ? "h2" : "h1";
+
   return (
-    <figure className="space-y-2">
-      {item.youtubeId && playing === item.id ? (
-        <div className="frame aspect-video">
-          <iframe
-            title={item.alt}
-            src={`https://www.youtube.com/embed/${item.youtubeId}?autoplay=1`}
-            className="h-full w-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-      ) : (
-        <button type="button" className="block w-full text-left" onClick={onOpen}>
-          <FramedImage
-            src={item.url}
-            alt={item.alt}
-            slot={item.slot}
-            sizes="(min-width: 768px) 28rem, 100vw"
-            className="aspect-[4/5] w-full"
-          />
-        </button>
-      )}
-      <figcaption className="flex items-center justify-between gap-3 text-sm text-slate">
-        <span>{item.alt}</span>
-        {item.youtubeId ? (
-          <button
-            type="button"
-            className="border border-[var(--frame)] px-2 py-1 uppercase tracking-[0.12em]"
-            onClick={() => onPlay(playing === item.id ? null : item.id)}
-          >
-            {playing === item.id ? "Close film" : "Play film"}
+    <section className={`wrap ${styles.board}`} aria-label={featured ? "Selected work" : "Gallery"}>
+      <div className={styles.head}>
+        <Heading data-reveal className="headline">{featured ? "Selected" : "Our"} <em className="serif">work</em></Heading>
+        {featured ? (
+          <Link href="/gallery" className="pill" data-magnetic>All work <Arrow /></Link>
+        ) : (
+          <button className={styles.switch} onClick={() => setIndexView(!indexView)}>
+            <span aria-hidden="true">{indexView ? "⊞" : "☰"}</span>
+            {indexView ? "Editorial view" : "Index view"}
           </button>
-        ) : null}
-      </figcaption>
-    </figure>
+        )}
+      </div>
+      {!featured && (
+        <div className={styles.filters} role="group" aria-label="Filter work">
+          {categories.map((label) => (
+            <button key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>{label}</button>
+          ))}
+          <span className="eyebrow" aria-live="polite">{number(filtered.length)} frames</span>
+        </div>
+      )}
+      <div key={`${category}-${indexView}`} className={indexView ? styles.index : styles.spread}>
+        {filtered.map((item, i) => {
+          const { title, craft, note } = caption(item);
+          return (
+            <article key={item.id}>
+              <button type="button" onClick={() => setActive(i)} aria-label={`Open ${title} — ${item.alt}`} onPointerMove={follow}>
+                <span className={styles.print} data-reveal="mask" data-slot={item.slot}>
+                  {item.url ? (
+                    <Image src={item.url} alt={item.alt} fill sizes={indexView ? "110px" : "(max-width: 680px) 92vw, (min-width: 1200px) 65vw, 75vw"} />
+                  ) : <span className="neutral-frame">{item.slot}</span>}
+                </span>
+                <span className={styles.label} data-reveal>
+                  <span className="eyebrow">{number(i + 1)} &nbsp; / &nbsp; {craft}</span>
+                  <strong>{title}</strong>
+                  <Arrow />
+                </span>
+                {!indexView && <span aria-hidden="true" className={styles.loupe}>View <Arrow /></span>}
+              </button>
+              {!indexView && <p data-reveal>{note}</p>}
+            </article>
+          );
+        })}
+      </div>
+      {active !== null && <Screening frames={filtered} start={active} onClose={() => setActive(null)} />}
+    </section>
   );
 }

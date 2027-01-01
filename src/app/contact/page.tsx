@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
+import { Arrow, Burst } from "@/components/marks";
 import { SocialIcons } from "@/components/social-icons";
 import { getSettings } from "@/lib/queries";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { isNonEmpty, whatsappHref } from "@/lib/site";
+import styles from "./page.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -24,36 +26,51 @@ export default async function ContactPage() {
     : "";
 
   return (
-    <section className="page-gutter grid gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
+    <section className={`wrap ${styles.page}`}>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Contact Us", path: "/contact" },
         ])}
       />
-      <div>
-        <h1 className="display text-5xl md:text-8xl">Contact Us</h1>
-        <p className="mt-4 max-w-xl text-lg text-slate">
+      <header>
+        <p className={`eyebrow ${styles.kicker}`} data-reveal>Contact us</p>
+        <h1 className={`headline ${styles.title}`}>
+          <span data-reveal data-delay="55">Let’s</span>{" "}
+          <span className="serif" data-reveal data-delay="125">
+            talk.
+            <span className={styles.sun} aria-hidden="true">
+              <Burst className={styles.rays} />
+              <svg viewBox="0 0 60 60" className={styles.face} fill="currentColor">
+                <ellipse cx="23" cy="23" rx="3" ry="7" />
+                <ellipse cx="37" cy="23" rx="3" ry="7" />
+                <path d="M13 33c4 17 30 17 34 0" stroke="currentColor" strokeWidth="3.5" fill="none" />
+              </svg>
+            </span>
+          </span>
+        </h1>
+        <p className={styles.intro} data-reveal data-delay="190">
           Share the project, the dates and the feeling you want the film to keep. We read every enquiry.
         </p>
-        <div className="mt-8">
-          <ContactForm />
-        </div>
+      </header>
+      <div className={styles.enquiry} data-reveal data-delay="90">
+        <ContactForm />
       </div>
-      <aside className="space-y-4 border-t border-[var(--frame)] pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-        {settings.address ? <p>{settings.address}</p> : null}
-        {settings.phone ? <p>{settings.phone}</p> : null}
+      <aside className={styles.details} aria-label="Studio contact details" data-reveal>
+        <p className="eyebrow">Direct line</p>
         {settings.email ? (
-          <p>
-            <a href={`mailto:${settings.email}`}>{settings.email}</a>
-          </p>
+          <a href={`mailto:${settings.email}`}>{settings.email}</a>
+        ) : null}
+        {settings.phone ? (
+          <a href={`tel:${settings.phone.replace(/\s/g, "")}`}>{settings.phone}</a>
         ) : null}
         {wa ? (
-          <p>
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="border-b border-amber">
-              Message on WhatsApp
-            </a>
-          </p>
+          <a href={wa} target="_blank" rel="noopener noreferrer">
+            Message on WhatsApp <Arrow className={styles.arrow} />
+          </a>
+        ) : null}
+        {settings.address ? (
+          <address className={styles.address}>{settings.address}</address>
         ) : null}
         <SocialIcons settings={settings} />
       </aside>

@@ -1,0 +1,80 @@
+.board { padding-block: clamp(48px,5vw,130px) clamp(90px,10vw,240px); }
+.head, .filters, .switch { display: flex; align-items: center; }
+.head { justify-content: space-between; margin-bottom: clamp(34px,4vw,92px); gap: 24px; }
+.head h1 { font-size: clamp(72px,13vw,280px); }
+.head em { font-size: 1.1em; }
+.head a { white-space: nowrap; }
+.switch { gap: 10px; letter-spacing: -.04em; padding: 10px 0; }
+.switch span { font-size: 21px; }
+.switch:hover { text-decoration: underline; text-underline-offset: 5px; }
+.filters { border-block: 1px solid #14141235; gap: 8px; padding-block: 16px; flex-wrap: wrap; margin-bottom: 4vw; }
+.filters button { border: 1px solid #14141240; padding: 11px 20px; font-size: 15px; border-radius: 80px; transition: .3s; }
+.filters button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.filters button:hover { border-color: var(--ink); }
+.filters > span { margin-left: auto; }
+.spread { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); align-items: start; gap: 0 1.8vw; }
+.spread article:nth-child(3n+1) { grid-column: 1 / 8; }
+.spread article:nth-child(3n+2) { grid-column: 9 / -1; margin-top: 11vw; }
+.spread article:nth-child(3n) { grid-column: 2 / 12; margin-block: 8vw; }
+.spread article:nth-child(6n+4) { grid-column: 1/6; margin-top: 6vw; }
+.spread article:nth-child(6n+5) { grid-column: 7/-1; margin-top: 0; }
+.spread article:last-child { margin-bottom: 0; }
+.board article button { text-align: left; width: 100%; position: relative; display: block; }
+.print { display: block; position: relative; overflow: hidden; border-radius: clamp(12px,1.3vw,28px); background: #dedbd2; aspect-ratio: 1.45; }
+.spread article:nth-child(3n+2) .print { aspect-ratio: 4/5; }
+.spread article:nth-child(3n) .print { aspect-ratio: 2.32; }
+.spread .print[data-slot="gallery-music-02"] { aspect-ratio: 16/9; }
+.print img { object-fit: cover; transition: transform .9s var(--ease); }
+.print[data-slot="gallery-music-01"] img { scale: 1.1; }
+.board button:hover img { transform: scale(1.05); }
+.label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 9px; padding-top: 22px; }
+.label > span { grid-column: 1/-1; }
+.label strong { font-size: clamp(32px,3.5vw,82px); letter-spacing: -.065em; line-height: 1.06; font-weight: 600; }
+.label svg { width: clamp(26px,2.45vw,50px); height: auto; transition: transform .5s var(--ease); }
+.board button:hover .label svg { transform: rotate(45deg); }
+.board article p { margin-top: 1em; max-width: 47ch; font-size: clamp(16px,1.25vw,25px); color: #53534e; letter-spacing: -.018em; }
+.spread article:nth-child(3n) p { margin-left: auto; }
+.index article { border-bottom: 1px solid #14141255; }
+.index article button { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 3vw; padding-block: 24px; }
+.index .label { padding: 0; }
+.index .print { border-radius: 5px; }
+.index strong { font-size: clamp(23px,2.8vw,60px); }
+.loupe { display: none; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .loupe {
+    display: flex;
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: calc(var(--x) - 50%) calc(var(--y) - 50%);
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 600;
+    gap: 4px;
+    scale: 0;
+    transition: scale .35s var(--ease),translate .09s ease-out;
+  }
+  .print:hover ~ .loupe { scale: 1; }
+  .print { cursor: none; }
+}
+@media (max-width: 680px) {
+  .head { flex-wrap: wrap; gap: 20px; }
+  .head h2 { font-size: 13vw; }
+  .head h1 { font-size: 17vw; }
+  .filters { margin-bottom: 30px; }
+  .filters button { padding: 10px 13px; font-size: 14px; }
+  .filters > span { display: none; }
+  .spread { display: block; }
+  .spread article:nth-child(n) { margin-block: 0 56px; }
+  .spread article:nth-child(3n+2) { margin-left: 13%; }
+  .spread article:nth-child(3n) .print { aspect-ratio: 1.42; }
+  .spread article:last-child { margin-bottom: 0; }
+  .index article button { grid-template-columns: 60px 1fr; }
+  .label > span { font-size: 10px; }
+}
